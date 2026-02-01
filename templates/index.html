@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo List</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Todo List</h1>
+        
+        <!-- Add Task Form -->
+        <form method="POST" action="/add" class="add-task-form">
+            <input type="text" name="text" placeholder="Enter a new task..." required>
+            <button type="submit">Add Task</button>
+        </form>
+
+        <!-- Task List -->
+        <div class="task-list">
+            {% if tasks %}
+                <ul>
+                    {% for task in tasks %}
+                    <li class="task-item {% if task.done %}task-completed{% endif %}">
+                        <span class="task-text">{{ task.text }}</span>
+                        <div class="task-actions">
+                            {% if not task.done %}
+                            <a href="{{ url_for('complete', id=task.id) }}" class="btn btn-complete">Mark Complete</a>
+                            {% endif %}
+                            <a href="{{ url_for('edit', id=task.id) }}" class="btn btn-edit">Edit</a>
+                            <a href="{{ url_for('delete', id=task.id) }}" class="btn btn-delete">Delete</a>
+                        </div>
+                    </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p class="empty-message">No tasks yet. Add one above!</p>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>
